@@ -112,7 +112,7 @@ in
           ReadWritePaths = ""; # override upstream
 
           # LocalCredential handles file permission problems arising from the use of DynamicUser.
-          LoadCredential = lib.mkIf (
+          LoadCredential = lib.optional (
             cfg.intermediatePasswordFile != null
           ) "intermediate_password:${cfg.intermediatePasswordFile}";
 

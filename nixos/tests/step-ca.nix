@@ -16,6 +16,8 @@ import ./make-test-python.nix (
         { config, pkgs, ... }:
         {
           environment.etc.password-file.source = "${test-certificates}/intermediate-password-file";
+          systemd.services.step-ca.serviceConfig.LoadCredential =
+            "intermediate_key:${test-certificates}/intermediate_ca.key";
           services.step-ca = {
             enable = true;
             address = "[::]";
@@ -26,7 +28,7 @@ import ./make-test-python.nix (
               dnsNames = [ "caserver" ];
               root = "${test-certificates}/root_ca.crt";
               crt = "${test-certificates}/intermediate_ca.crt";
-              key = "${test-certificates}/intermediate_ca.key";
+              key = "/run/credentials/step-ca.service/intermediate_key";
               db = {
                 type = "badger";
                 dataSource = "/var/lib/step-ca/db";
